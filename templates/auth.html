@@ -9,7 +9,7 @@
     <div class="auth-note"><span class="note-icon">↗</span><span>Small steps add up.<br><strong>Start with today.</strong></span></div>
   </div>
   <div class="auth-form-wrap">
-    <div class="form-heading"><span class="eyebrow">{{ 'GET STARTED' if mode == 'register' else 'GOOD TO SEE YOU' }}</span><h2>{{ 'Create your account' if mode == 'register' else 'Sign in to Tally' }}</h2><p>{{ 'A few details and you’re in.' if mode == 'register' else 'Your finances are right where you left them.' }}</p></div>
+    <div class="form-heading"><span class="eyebrow">{{ 'GET STARTED' if mode == 'register' else 'GOOD TO SEE YOU' }}</span><h2>{{ 'Create your account' if mode == 'register' else 'Welcome back' }}</h2><p>{{ 'A few details and you’re in.' if mode == 'register' else 'Your finances are right where you left them.' }}</p></div>
     <form method="post" class="form-stack">
       <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
       {% if mode == 'register' %}<label>Your name<input name="name" autocomplete="name" required maxlength="80" placeholder="e.g. Kai Santos"></label>{% endif %}

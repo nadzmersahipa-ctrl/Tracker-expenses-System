@@ -1,4 +1,4 @@
-const palette = ["#236b4a", "#e77f66", "#d8aa47", "#83a98e", "#7b9ba0", "#d2b37c", "#9d7166"];
+const palette = ["#743bd0", "#ef795f", "#f1bd4f", "#36a69a", "#7886df", "#ec9a52", "#b36acb"];
 
 function prepareCanvas(canvas) {
   const bounds = canvas.getBoundingClientRect();
@@ -33,11 +33,11 @@ function drawSpendingChart() {
     angle = next;
   });
   context.textAlign = "center";
-  context.fillStyle = "#202c26";
-  context.font = "700 17px Manrope, sans-serif";
+  context.fillStyle = "#251b38";
+  context.font = "700 17px 'Plus Jakarta Sans', sans-serif";
   context.fillText(`₱${total.toLocaleString("en-PH", { maximumFractionDigits: 0 })}`, centerX, centerY + 2);
-  context.fillStyle = "#88918a";
-  context.font = "10px 'DM Sans', sans-serif";
+  context.fillStyle = "#82788f";
+  context.font = "10px 'Nunito Sans', sans-serif";
   context.fillText("spent", centerX, centerY + 19);
   legend.innerHTML = labels.map((label, index) => `<div class="legend-item"><i class="legend-swatch" style="background:${palette[index % palette.length]}"></i><span>${escapeHtml(label)}</span><strong>₱${values[index].toLocaleString("en-PH", { maximumFractionDigits: 0 })}</strong></div>`).join("");
 }
@@ -56,7 +56,7 @@ function drawReportChart() {
   const plotHeight = height - top - bottom;
   const maxValue = Math.max(...income, ...expenses, 1);
   const gridCount = 4;
-  context.font = "10px 'DM Sans', sans-serif";
+  context.font = "10px 'Nunito Sans', sans-serif";
   context.textAlign = "right";
   for (let index = 0; index <= gridCount; index += 1) {
     const y = top + (plotHeight / gridCount) * index;
@@ -64,16 +64,16 @@ function drawReportChart() {
     context.beginPath();
     context.moveTo(left, y);
     context.lineTo(width - right, y);
-    context.strokeStyle = "#e9ece5";
+    context.strokeStyle = "#eee9f5";
     context.stroke();
-    context.fillStyle = "#929a93";
+    context.fillStyle = "#8e849a";
     context.fillText(value >= 1000 ? `${(value / 1000).toFixed(value >= 10000 ? 0 : 1)}k` : Math.round(value), left - 7, y + 3);
   }
   const groupWidth = plotWidth / 12;
   const barWidth = Math.max(3, Math.min(12, groupWidth * .27));
   for (let index = 0; index < 12; index += 1) {
     const center = left + groupWidth * (index + .5);
-    [[income[index] || 0, "#236b4a", -barWidth * .58], [expenses[index] || 0, "#e77f66", barWidth * .58]].forEach(([value, color, shift]) => {
+    [[income[index] || 0, "#743bd0", -barWidth * .58], [expenses[index] || 0, "#ef795f", barWidth * .58]].forEach(([value, color, shift]) => {
       const barHeight = (value / maxValue) * plotHeight;
       context.fillStyle = color;
       context.beginPath();

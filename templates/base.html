@@ -7,7 +7,8 @@
   <title>{% block title %}Tally{% endblock %} · Tally</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#f8f6ff">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
 </head>
 <body>
@@ -23,6 +24,10 @@
     </nav>
     <div class="user-menu"><span class="user-avatar">{{ g.user.name[:1]|upper }}</span><span class="user-name">{{ g.user.name }}</span><form action="{{ url_for('logout') }}" method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="text-button" type="submit" title="Sign out">Sign out</button></form></div>
   </header>
+  {% else %}
+  <header class="topbar auth-topbar">
+    <a class="brand" href="{{ url_for('index') }}"><span class="brand-mark">t</span><span>Tally<span class="brand-dot">.</span></span></a>
+  </header>
   {% endif %}
   <main class="page-shell {% if not g.user %}auth-shell{% endif %}">
     {% with messages = get_flashed_messages(with_categories=true) %}
@@ -30,6 +35,16 @@
     {% endwith %}
     {% block content %}{% endblock %}
   </main>
+  {% if g.user %}
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <a href="{{ url_for('dashboard') }}" class="{{ 'active' if request.endpoint == 'dashboard' else '' }}"><span class="mobile-nav-icon">⌂</span><span>Home</span></a>
+    <a href="{{ url_for('transactions') }}" class="{{ 'active' if request.endpoint in ['transactions', 'edit_transaction', 'delete_transaction'] else '' }}"><span class="mobile-nav-icon">↕</span><span>History</span></a>
+    <a class="mobile-nav-add" href="{{ url_for('transactions') }}#add-transaction" aria-label="Add transaction"><span class="mobile-add-icon">+</span><span>Add</span></a>
+    <a href="{{ url_for('categories') }}" class="{{ 'active' if request.endpoint in ['categories', 'delete_category'] else '' }}"><span class="mobile-nav-icon">▦</span><span>Categories</span></a>
+    <a href="{{ url_for('budgets') }}" class="{{ 'active' if request.endpoint == 'budgets' else '' }}"><span class="mobile-nav-icon">◷</span><span>Budget</span></a>
+    <a href="{{ url_for('reports') }}" class="{{ 'active' if request.endpoint == 'reports' else '' }}"><span class="mobile-nav-icon">▤</span><span>Reports</span></a>
+  </nav>
+  {% endif %}
   <script src="{{ url_for('static', filename='app.js') }}" defer></script>
 </body>
 </html>
